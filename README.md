@@ -15,6 +15,11 @@ A simple AI-assisted tool designed for onboarding new Active Directory users mad
 - Gemini 3.1 Flash Lite
 - xUnit Framework
 
+## Requirements and Setup (Will be changed in a new update)
+- A service user account set up in Active Directory with the access and permissions for creating new user accounts
+- Gemini API key (a private API key is being used for local testing, this may change once a public API key becomes available)
+- Service account credentials and API key needed to be manually set in the console in order for it to work (not optimal, but will change in the next update)
+
 ## How it works
 You type a request in a console and AD UserGen creates a real Active Directory account, with safety checks at every step.
 
