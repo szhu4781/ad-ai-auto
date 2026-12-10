@@ -53,7 +53,7 @@ namespace adtool.AD
             } 
             catch (PrincipalExistsException)
             {
-                return Results.Fail("$User '{username}' already exists.");
+                return Results.Fail($"User '{username}' already exists.");
             } 
             catch (Exception ex)
             {

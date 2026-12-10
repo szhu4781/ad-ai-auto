@@ -36,11 +36,11 @@ namespace adtool
             var validator = new RequestValidator(validOUs);
 
             var passwordGen = new PasswordGenerator();
-            var existingUsers = new HashSet<string> {"jsmith"};
+            // var existingUsers = new HashSet<string> {"jsmith"};
 
-            var provisioner = new ADUserProvisioner(adDomain, adServiceUser, adServicePassword);
+            using var provisioner = new ADUserProvisioner(adDomain, adServiceUser, adServicePassword);
 
-            var usernameGen = new UsernameGenerator(u => existingUsers.Contains(u));
+            var usernameGen = new UsernameGenerator(u => provisioner.UserExists(u));
 
             Console.WriteLine("Enter an onboarding request (e.g. \"Onboard Jane Doe, Marketing, OU=Marketing,DC=lab,DC=local\"):");
             string input = Console.ReadLine();
